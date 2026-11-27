@@ -3,8 +3,6 @@ from inventario.models import Categoria, Producto, Cliente, Pedido, DetallePedid
 from inventario.forms import CategoriaForm, ProductoForm
 
 
-## Categorías
-
 def listaCategorias(request):
     categorias = Categoria.objects.all()
     return render(request, 'categorias/listado_categorias.html',
@@ -24,7 +22,6 @@ def registrarCategoria(request):
                   {'formulario': formulario})
 
 
-## Productos
 
 def listaProductos(request):
     productos = Producto.objects.select_related('categoria').all()
@@ -54,7 +51,6 @@ def registrarProducto(request):
                   {'formulario': formulario})
 
 
-## Clientes
 
 def listaClientes(request):
     clientes = Cliente.objects.all()
@@ -68,7 +64,6 @@ def detalleCliente(request, id):
                   {'cliente': cliente})
 
 
-## Pedidos
 
 def listaPedidos(request):
     pedidos = Pedido.objects.select_related('cliente').all()
