@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Producto{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1>Registrar Producto</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ formulario.as_p }}
+
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="{% url 'listado_productos' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+
+</div>
+{% endblock %}

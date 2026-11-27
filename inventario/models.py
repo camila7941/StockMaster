@@ -22,7 +22,11 @@ class Producto(models.Model):
     )
     codigo_sku = models.CharField(max_length=50, unique=True, verbose_name="Código SKU")
     nombre = models.CharField(max_length=150, verbose_name="Nombre del Producto")
-    precio_unitario = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="Precio Unitario ($)")
+    precio_unitario = models.DecimalField(
+     max_digits=12, 
+     decimal_places=3, 
+     verbose_name="Precio Unitario ($)"
+)
     stock_actual = models.PositiveIntegerField(default=0, verbose_name="Stock Actual")
     activo = models.BooleanField(default=True, verbose_name="Disponible para Venta")
 
@@ -73,10 +77,10 @@ class Pedido(models.Model):
         verbose_name="Estado del Pedido"
     )
     total_acumulado = models.DecimalField(
-        max_digits=12, 
-        decimal_places=2, 
-        default=0.00, 
-        verbose_name="Total Acumulado ($)"
+     max_digits=15, 
+     decimal_places=3, 
+     default=0.000, 
+     verbose_name="Total Acumulado ($)"
     )
 
     class Meta:
@@ -103,15 +107,15 @@ class DetallePedido(models.Model):
     )
     cantidad = models.PositiveIntegerField(default=1, verbose_name="Cantidad")
     precio_historico = models.DecimalField(
-        max_digits=10, 
-        decimal_places=2, 
-        verbose_name="Precio al comprar ($)"
+     max_digits=12, 
+     decimal_places=3, 
+     verbose_name="Precio al comprar ($)"
     )
     subtotal = models.DecimalField(
-        max_digits=12, 
-        decimal_places=2, 
-        editable=False, 
-        verbose_name="Subtotal ($)"
+     max_digits=15, 
+     decimal_places=3, 
+     editable=False, 
+     verbose_name="Subtotal ($)"
     )
 
     class Meta:
@@ -126,4 +130,3 @@ class DetallePedido(models.Model):
 
     def __str__(self):
         return f"Pedido #{self.pedido.id} -> {self.cantidad}x {self.producto.nombre} (${self.subtotal})"
-# Create your models here.

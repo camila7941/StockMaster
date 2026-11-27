@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle del Producto{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1 class="mb-4">Detalle del Producto</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">{{ producto.nombre }}</h5>
+            <p><strong>ID:</strong> {{ producto.id }}</p>
+            <p><strong>Código SKU:</strong> {{ producto.codigo_sku }}</p>
+            <p><strong>Categoría:</strong> {{ producto.categoria.nombre }}</p>
+            <p><strong>Precio Unitario:</strong> ${{ producto.precio_unitario }}</p>
+            <p><strong>Stock Actual:</strong> {{ producto.stock_actual }} unidades</p>
+            <p><strong>Disponible para Venta:</strong> {% if producto.activo %}Sí{% else %}No{% endif %}</p>
+
+            <a href="{% url 'listado_productos' %}" class="btn btn-primary">Volver al listado</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

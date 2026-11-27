@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Línea de Pedido{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1 class="mb-4">Detalle de Línea de Pedido #{{ detalle.id }}</h1>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">{{ detalle.producto.nombre }}</h5>
+            <p><strong>ID Registro:</strong> {{ detalle.id }}</p>
+            <p><strong>Pedido Asociado:</strong> Pedido #{{ detalle.pedido.id }} ({{ detalle.pedido.get_estado_display }})</p>
+            <p><strong>Cliente:</strong> {{ detalle.pedido.cliente.nombre_completo }}</p>
+            <p><strong>Producto:</strong> [{{ detalle.producto.codigo_sku }}] {{ detalle.producto.nombre }}</p>
+            <p><strong>Cantidad:</strong> {{ detalle.cantidad }}</p>
+            <p><strong>Precio al Comprar:</strong> ${{ detalle.precio_historico }}</p>
+            <p><strong>Subtotal:</strong> ${{ detalle.subtotal }}</p>
+
+            <a href="{% url 'listado_detalles' %}" class="btn btn-primary">Volver al listado</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

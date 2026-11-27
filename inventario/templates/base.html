@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+    <title>{% block title %}StockMaster ERP - Pascual Bravo{% endblock %}</title>
+    <style>
+        /* Barra de navegación horizontal con color */
+        .navbar-erp {
+            background-color: #504577;
+            border-radius: 10px;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .navbar-erp .brand {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            margin-right: 24px;
+        }
+        .navbar-erp .nav-links {
+            display: flex;
+            flex-direction: row;
+            gap: 18px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar-erp .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .navbar-erp .nav-links a:hover {
+            background-color: #7777ca;
+            color: #ffffff;
+        }
+        /* Colores diferenciados para los botones */
+        .btn-success {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: #ffffff !important;
+        }
+        .btn-warning {
+            background-color: #f59e0b !important;
+            border-color: #f59e0b !important;
+            color: #ffffff !important;
+        }
+        .btn-primary {
+            background-color: #2563eb !important;
+            border-color: #2563eb !important;
+            color: #ffffff !important;
+        }
+        .btn-danger {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-secondary {
+            background-color: #64748b !important;
+            border-color: #64748b !important;
+            color: #ffffff !important;
+        }
+        .table-dark th {
+            background-color: #1e293b !important;
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <div class="container mt-4">
+
+        <nav class="navbar-erp">
+            <div class="d-flex align-items-center">
+                <a class="brand" href="{% url 'listado_productos' %}">
+                    StockMaster 
+                </a>
+                <ul class="nav-links">
+                    <li><a href="{% url 'listado_categorias' %}">Categorías</a></li>
+                    <li><a href="{% url 'listado_productos' %}">Productos</a></li>
+                    <li><a href="{% url 'listado_clientes' %}">Clientes</a></li>
+                    <li><a href="{% url 'listado_pedidos' %}">Pedidos</a></li>
+                    <li><a href="{% url 'listado_detalles' %}">Detalles de Pedido</a></li>
+                </ul>
+            </div>
+            <a href="/admin/" class="btn btn-primary btn-sm">Panel Admin</a>
+        </nav>
+
+        <div class="bg-white p-4 rounded shadow-sm mt-4">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+</body>
+</html>

@@ -16,7 +16,38 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from inventario.views import (
+    listaCategorias, registrarCategoria,
+    listaProductos, detalleProducto, registrarProducto,
+    listaClientes, detalleCliente,
+    listaPedidos, detallePedido,
+    listaDetallesPedido, detalleDetallePedido
+)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    # Inicio directo a Productos
+    path('', listaProductos, name='inicio'),
+
+    # Categorías
+    path('categorias/', listaCategorias, name='listado_categorias'),
+    path('categorias/registrar/', registrarCategoria, name='registrarCategoria'),
+
+    # Productos
+    path('productos/', listaProductos, name='listado_productos'),
+    path('productos/detalle/<int:id>/', detalleProducto, name='detalleProducto'),
+    path('productos/registrar/', registrarProducto, name='registrarProducto'),
+
+    # Clientes
+    path('clientes/', listaClientes, name='listado_clientes'),
+    path('clientes/detalle/<int:id>/', detalleCliente, name='detalleCliente'),
+
+    # Pedidos
+    path('pedidos/', listaPedidos, name='listado_pedidos'),
+    path('pedidos/detalle/<int:id>/', detallePedido, name='detallePedido'),
+
+    # Detalles de Pedido
+    path('detalles-pedido/', listaDetallesPedido, name='listado_detalles'),
+    path('detalles-pedido/detalle/<int:id>/', detalleDetallePedido, name='detalleDetallePedido'),
 ]

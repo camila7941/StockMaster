@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle del Pedido{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h1 class="mb-4">Detalle del Pedido #{{ pedido.id }}</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Información General</h5>
+            <p><strong>ID Pedido:</strong> #{{ pedido.id }}</p>
+            <p><strong>Cliente:</strong> {{ pedido.cliente.nombre_completo }} ({{ pedido.cliente.email }})</p>
+            <p><strong>Teléfono del Cliente:</strong> {{ pedido.cliente.telefono|default:"No registrado" }}</p>
+            <p><strong>Dirección de Envío:</strong> {{ pedido.cliente.direccion|default:"No registrada" }}</p>
+            <p><strong>Fecha del Pedido:</strong> {{ pedido.fecha_pedido }}</p>
+            <p><strong>Estado:</strong> {{ pedido.get_estado_display }}</p>
+            <p><strong>Total Acumulado:</strong> ${{ pedido.total_acumulado }}</p>
+
+            <a href="{% url 'listado_pedidos' %}" class="btn btn-primary">Volver al listado</a>
+        </div>
+    </div>
+
+    <h4>Productos en este Pedido</h4>
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Precio Histórico</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in detalles %}
+                <tr>
+                    <td>{{ item.producto.nombre }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>${{ item.precio_historico }}</td>
+                    <td>${{ item.subtotal }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center">Este pedido aún no tiene productos asociados.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}
